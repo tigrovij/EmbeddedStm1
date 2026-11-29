@@ -45,8 +45,6 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
-    Core/Src/servo_adc_lab.c
-    # Add adc_pwm_lab.c here only when returning to the HAL ADC/PWM lesson.
 )
 
 # Add include paths

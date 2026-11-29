@@ -1,8 +1,10 @@
 # EmbeddedStm1
 
-STM32F411CEU6 course project. The baseline uses the board's 25 MHz HSE to run at 100 MHz and leaves SWD available for ST-LINK.
+STM32F411CEU6 course project. The current HAL baseline uses the internal 16 MHz HSI clock and leaves SWD available for ST-LINK.
 
 Open stm32_start.ioc in STM32CubeMX to configure the board. The generated sources and STM32CubeF4 drivers are included so a fresh clone can build directly.
+
+Previous lessons: `docs/lessons/encoder/` and `docs/lessons/servo_adc/`.
 
 ## Build
 
@@ -17,7 +19,7 @@ Keep custom code in separate modules or inside CubeMX's USER CODE blocks. Commit
 
 ## Програмний ШИМ для LED
 
-У CubeMX відкрийте `stm32_start.ioc`. Налаштування GPIO для цієї схеми вже збережено у файлі.
+Це попередній урок. Для повернення до ШИМ відновіть наведені нижче налаштування GPIO та підключіть модуль `software_pwm.c` до активної програми й збірки.
 
 | Пін | Мітка | Налаштування CubeMX | Підключення |
 | --- | --- | --- | --- |
