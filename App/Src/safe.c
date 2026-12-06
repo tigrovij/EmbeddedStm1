@@ -1,5 +1,6 @@
 #include "safe.h"
 
+/* Очищає набрані цифри та напрямок, зберігаючи заданий PIN. */
 void safe_reset(safe_t *safe)
 {
     for (unsigned digit = 0U; digit < SAFE_PIN_LENGTH; ++digit)
@@ -11,6 +12,7 @@ void safe_reset(safe_t *safe)
     safe->state = SAFE_STATE_ENTRY;
 }
 
+/* Зберігає правильний PIN і готує нове введення. */
 void safe_init(safe_t *safe, const uint8_t pin[SAFE_PIN_LENGTH])
 {
     for (unsigned digit = 0U; digit < SAFE_PIN_LENGTH; ++digit)
@@ -20,6 +22,7 @@ void safe_init(safe_t *safe, const uint8_t pin[SAFE_PIN_LENGTH])
     safe_reset(safe);
 }
 
+/* Обробляє клацання: збільшує цифру, переходить далі або перевіряє PIN. */
 safe_event_t safe_rotate(safe_t *safe, int8_t direction)
 {
     if (safe->state != SAFE_STATE_ENTRY || (direction != 1 && direction != -1))

@@ -41,11 +41,13 @@ static volatile uint32_t requested_frame;
 static volatile uint32_t scan_frame;
 static volatile uint8_t scan_digit;
 
+/* Очищає кадр і гасить усі індикатори перед початком сканування. */
 void display_init(void)
 {
     display_blank();
 }
 
+/* Негайно гасить індикатори й очищає обидва кадрові буфери. */
 void display_blank(void)
 {
     const uint32_t previous_mask = __get_PRIMASK();
@@ -60,6 +62,7 @@ void display_blank(void)
     __set_PRIMASK(previous_mask);
 }
 
+/* Кодує три цифри в новий кадр для наступного циклу сканування. */
 void display_set_digits(const uint8_t digits[DISPLAY_DIGIT_COUNT])
 {
     uint32_t frame = 0U;
@@ -74,6 +77,7 @@ void display_set_digits(const uint8_t digits[DISPLAY_DIGIT_COUNT])
     requested_frame = frame;
 }
 
+/* Перемикає одну позицію дисплея за викликом переривання TIM2. */
 void display_scan_isr(void)
 {
     /* Never change the segment bus while a digit is selected. */

@@ -5,6 +5,7 @@
 static TIM_HandleTypeDef *sound_timer;
 static uint32_t timer_counter_hz;
 
+/* Прив'язує TIM4 і частоту його лічильника та запускає беззвучний PWM. */
 bool buzzer_init(TIM_HandleTypeDef *timer, uint32_t counter_hz)
 {
     if (timer == NULL || counter_hz == 0U)
@@ -16,6 +17,7 @@ bool buzzer_init(TIM_HandleTypeDef *timer, uint32_t counter_hz)
     return buzzer_set_frequency(0U);
 }
 
+/* Задає частоту PWM із заповненням близько 50%; нуль вимикає звук. */
 bool buzzer_set_frequency(uint32_t frequency_hz)
 {
     if (sound_timer == NULL)

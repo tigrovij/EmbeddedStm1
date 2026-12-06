@@ -6,12 +6,12 @@
 
 #include "stm32f4xx_hal.h"
 
-/* Owns TIM4/channel 4 exclusively. CubeMX configures PWM1, active-high,
- * ARR/CCR preload and PSC. counter_hz is the timer clock AFTER prescaling. */
+/* Прив'язує виключно TIM4/CH4; counter_hz — частота лічильника після PSC.
+ * CubeMX має налаштувати PWM1/High, буферизацію ARR/CCR і прескейлер. */
 bool buzzer_init(TIM_HandleTypeDef *timer, uint32_t counter_hz);
 
-/* Main loop only. Zero mutes; other values use about 50% duty.
- * Returns false for invalid periods or HAL failure; no delay or IRQ needed. */
+/* Задає тон із заповненням близько 50% або тишу при 0, лише з основного циклу.
+ * Повертає false при недопустимому періоді чи помилці HAL; без затримок та IRQ. */
 bool buzzer_set_frequency(uint32_t frequency_hz);
 
 #endif

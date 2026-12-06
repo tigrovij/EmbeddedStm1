@@ -39,6 +39,7 @@ static size_t note_index;
 static uint32_t note_start_ms;
 static bool playing;
 
+/* Передає частоту драйверу та зупиняє мелодію в разі помилки. */
 static bool set_tone(uint32_t frequency_hz)
 {
     if (tone_callback(frequency_hz))
@@ -50,6 +51,7 @@ static bool set_tone(uint32_t frequency_hz)
     return false;
 }
 
+/* Прив'язує функцію керування тоном та вимикає звук. */
 bool melody_init(melody_tone_fn set_tone_callback)
 {
     tone_callback = set_tone_callback;
@@ -57,6 +59,7 @@ bool melody_init(melody_tone_fn set_tone_callback)
     return tone_callback != NULL && tone_callback(0U);
 }
 
+/* Запускає мелодію обраного результату з першої ноти. */
 bool melody_play(melody_kind_t kind, uint32_t now_ms)
 {
     if (tone_callback == NULL)
@@ -82,6 +85,7 @@ bool melody_play(melody_kind_t kind, uint32_t now_ms)
     return set_tone(notes[0].frequency_hz);
 }
 
+/* Перемикає ноти за часом і завершує мелодію без затримок. */
 bool melody_process(uint32_t now_ms)
 {
     if (!playing)
@@ -102,12 +106,14 @@ bool melody_process(uint32_t now_ms)
     return note_index == previous_index || set_tone(notes[note_index].frequency_hz);
 }
 
+/* Зупиняє програвання та вимикає звук. */
 bool melody_stop(void)
 {
     playing = false;
     return tone_callback != NULL && tone_callback(0U);
 }
 
+/* Повертає true, поки програвач обробляє ноти або паузи. */
 bool melody_is_playing(void)
 {
     return playing;

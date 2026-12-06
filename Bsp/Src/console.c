@@ -7,11 +7,13 @@
 
 static UART_HandleTypeDef *console_uart;
 
+/* Прив'язує UART, через який передаватимуться повідомлення. */
 void console_init(UART_HandleTypeDef *uart)
 {
     console_uart = uart;
 }
 
+/* Перевіряє текст і передає його через UART з обмеженим таймаутом. */
 bool console_write(const char *text)
 {
     if (console_uart == NULL || text == NULL)

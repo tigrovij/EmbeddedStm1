@@ -21,12 +21,14 @@ static safe_t safe;
 static uint32_t last_sample_ms;
 static uint32_t phase_start_ms;
 
+/* Повертає сирий стан кнопки: натискання відповідає низькому рівню входу. */
 static bool button_pressed(void)
 {
     return HAL_GPIO_ReadPin(BOARD_ENCODER_BUTTON_PORT,
                             BOARD_ENCODER_BUTTON_PIN) == GPIO_PIN_RESET;
 }
 
+/* Вимикає звук і дисплей та передає керування обробнику помилок. */
 static void fail(void)
 {
     (void)buzzer_set_frequency(0U);
@@ -34,6 +36,7 @@ static void fail(void)
     Error_Handler();
 }
 
+/* Надсилає повідомлення в UART або зупиняє роботу при помилці передавання. */
 static void report(const char *message)
 {
     if (!console_write(message))
@@ -42,6 +45,7 @@ static void report(const char *message)
     }
 }
 
+/* Формує кадр дисплея з урахуванням активної цифри, блимання та результату. */
 static void show_entry(uint32_t now_ms)
 {
     uint8_t digits[DISPLAY_DIGIT_COUNT];
@@ -66,6 +70,7 @@ static void show_entry(uint32_t now_ms)
     display_set_digits(digits);
 }
 
+/* Зупиняє мелодію, очищає введення й починає новий рядок PIN. */
 static void restart_entry(uint32_t now_ms)
 {
     if (!melody_stop())
@@ -78,6 +83,7 @@ static void restart_entry(uint32_t now_ms)
     report("PIN: 0");
 }
 
+/* Оновлює UART після події введення та запускає мелодію результату. */
 static void report_event(safe_event_t event, uint32_t now_ms)
 {
     if (event == SAFE_EVENT_DIGIT_CHANGED)
@@ -111,6 +117,7 @@ static void report_event(safe_event_t event, uint32_t now_ms)
     }
 }
 
+/* Ініціалізує модулі сейфа з налаштованою периферією та починає введення. */
 void safe_app_init(UART_HandleTypeDef *console_uart, TIM_HandleTypeDef *encoder_timer,
                    TIM_HandleTypeDef *buzzer_timer)
 {
@@ -136,6 +143,7 @@ void safe_app_init(UART_HandleTypeDef *console_uart, TIM_HandleTypeDef *encoder_
     show_entry(now_ms);
 }
 
+/* Опитує енкодер і кнопку, обробляє PIN та оновлює звук і дисплей. */
 void safe_app_process(void)
 {
     const uint32_t now_ms = HAL_GetTick();

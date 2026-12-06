@@ -31,11 +31,13 @@ typedef struct
     encoder_button_event_t button;
 } encoder_events_t;
 
-/* Counter samples must be less than 32768 counts apart. Time wraps at 32 bits. */
+/* Зберігає початковий стан; між опитуваннями має бути менше 32768 відліків.
+ * Часові мітки підтримують переповнення 32-бітного лічильника. */
 void encoder_input_init(encoder_input_t *input, uint16_t counter,
                         bool pressed, uint32_t now_ms);
-/* Discard motion at a new entry boundary without creating a new button press. */
+/* Очищає рух перед новим введенням, зберігаючи стан обробки кнопки. */
 void encoder_input_clear_motion(encoder_input_t *input, uint16_t counter);
+/* Повертає зміни відліків, повні клацання та подію стабільного стану кнопки. */
 encoder_events_t encoder_input_update(encoder_input_t *input, uint16_t counter,
                                       bool pressed, uint32_t now_ms);
 

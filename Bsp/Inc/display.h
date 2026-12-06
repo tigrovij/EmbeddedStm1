@@ -6,17 +6,17 @@
 #define DISPLAY_DIGIT_COUNT 3U
 #define DISPLAY_BLANK 0xFFU
 
-/* CubeMX must initialize the open-drain GPIO before this call. */
+/* Гасить дисплей після налаштування open-drain GPIO через CubeMX. */
 void display_init(void);
 
-/* Immediately release all outputs and clear both current and requested frames. */
+/* Негайно відпускає всі виходи й очищає поточний і підготовлений кадри. */
 void display_blank(void);
 
-/* Publish all three digits together. Values outside 0..9 blank that position.
- * Call from the main loop; the new frame starts at the next digit-1 boundary. */
+/* Публікує три цифри разом; значення поза 0–9 гасять відповідну позицію.
+ * Виклик з основного циклу, застосування — на початку наступного кадру. */
 void display_set_digits(const uint8_t digits[DISPLAY_DIGIT_COUNT]);
 
-/* Call only from the TIM2 update ISR at 1 kHz. No UART or delays here. */
+/* Сканує одну цифру лише з TIM2 ISR на 1 кГц; без UART і затримок. */
 void display_scan_isr(void);
 
 #endif

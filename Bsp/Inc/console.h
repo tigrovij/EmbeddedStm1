@@ -5,9 +5,10 @@
 
 #include "stm32f4xx_hal.h"
 
+/* Зберігає UART для подальшого виведення повідомлень. */
 void console_init(UART_HandleTypeDef *uart);
 
-/* Blocking UART output with a bounded timeout. Call from the main loop only. */
+/* Передає текст з обмеженим таймаутом; викликати лише з основного циклу. */
 bool console_write(const char *text);
 
 #endif

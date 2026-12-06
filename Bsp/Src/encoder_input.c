@@ -1,5 +1,6 @@
 #include "encoder_input.h"
 
+/* Запам'ятовує початковий відлік, стан кнопки й час для подальшого опитування. */
 void encoder_input_init(encoder_input_t *input, uint16_t counter,
                         bool pressed, uint32_t now_ms)
 {
@@ -10,12 +11,14 @@ void encoder_input_init(encoder_input_t *input, uint16_t counter,
     input->raw_change_ms = now_ms;
 }
 
+/* Відкидає накопичений рух, зберігаючи стан обробки кнопки. */
 void encoder_input_clear_motion(encoder_input_t *input, uint16_t counter)
 {
     input->previous_counter = counter;
     input->partial_counts = 0;
 }
 
+/* Перетворює відліки на клацання та формує події кнопки з усуненням брязкоту. */
 encoder_events_t encoder_input_update(encoder_input_t *input, uint16_t counter,
                                       bool pressed, uint32_t now_ms)
 {

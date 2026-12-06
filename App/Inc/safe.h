@@ -30,10 +30,11 @@ typedef struct
     safe_state_t state;
 } safe_t;
 
-/* pin contains exactly three values in 0..9. No HAL or time dependencies. */
+/* Задає правильний PIN із трьох цифр 0–9 та готує нове введення без HAL. */
 void safe_init(safe_t *safe, const uint8_t pin[SAFE_PIN_LENGTH]);
+/* Скидає набір і напрямок, зберігаючи правильний PIN. */
 void safe_reset(safe_t *safe);
-/* One mechanical detent, direction +1 or -1. A reversal advances or submits. */
+/* Обробляє одне клацання (+1/-1); зміна напрямку підтверджує цифру або PIN. */
 safe_event_t safe_rotate(safe_t *safe, int8_t direction);
 
 #endif
