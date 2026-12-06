@@ -44,19 +44,10 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    App/Src/melody.c
-    App/Src/safe.c
-    App/Src/safe_app.c
-    Bsp/Src/console.c
-    Bsp/Src/buzzer.c
-    Bsp/Src/display.c
-    Bsp/Src/encoder_input.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
-    App/Inc
-    Bsp/Inc
 )
 
 # Add project symbols (macros)
