@@ -49,7 +49,6 @@ extern "C" {
 
 /* USER CODE END EM */
 
-
 /* Exported functions prototypes ---------------------------------------------*/
 void Error_Handler(void);
 
@@ -58,6 +57,10 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define LAB_LED_Pin GPIO_PIN_5
+#define LAB_LED_GPIO_Port GPIOA
+#define LAB_BUTTON_Pin GPIO_PIN_0
+#define LAB_BUTTON_GPIO_Port GPIOA
 
 /* USER CODE BEGIN Private defines */
 
