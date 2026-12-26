@@ -255,7 +255,7 @@ Required tools on PATH:
 - Ninja.
 - STM32CubeProgrammer CLI for flashing.
 
-Run from the repository root:
+Run from this lesson folder (Exercises/encoder_safe):
 
 ```powershell
 cmake --preset Debug

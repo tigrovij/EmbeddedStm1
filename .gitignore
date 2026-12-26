@@ -18,3 +18,4 @@ CMakeFiles/
 # Local IDE and CubeMX state
 /.idea/
 /.mxproject
+/Exercises/*/build/

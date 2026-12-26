@@ -10,7 +10,7 @@
 У терміналі з Arm GNU Toolchain, CMake, Ninja і native GCC у PATH:
 
 ```powershell
-cd docs/lessons/encoder_safe
+cd Exercises/encoder_safe
 cmake --preset Debug
 cmake --build --preset Debug
 ./tests/melody/run.ps1
