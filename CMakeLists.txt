@@ -44,14 +44,12 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    Exercises/audio_player/audio_player.c
-    Exercises/audio_player/audio_player_app.c
-    Exercises/audio_player/buzzer.c
+    Exercises/uart_button_link/uart_button_link.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
-    Exercises/audio_player
+    Exercises/uart_button_link
 )
 
 # Add project symbols (macros)
