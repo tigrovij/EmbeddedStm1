@@ -1,8 +1,8 @@
 #include "rtc_oled.h"
-#include "ds1307/ds1307.h"
-#include "ssd1306/ssd1306.h"
-#include "ssd1306/ssd1306_fonts.h"
-#include "ssd1306/ssd1306_tests.h"
+#include "ds1307.h"
+#include "ssd1306.h"
+#include "ssd1306_fonts.h"
+#include "ssd1306_tests.h"
 
 #include <stdio.h>
 

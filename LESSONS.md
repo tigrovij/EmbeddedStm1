@@ -13,12 +13,13 @@ Firmware is written to `build/Debug/stm32_start.elf`.
 
 All previous work is under [Exercises/](Exercises/). Each lesson keeps its
 modules, configuration references, notes and any tests together.
+Reusable DS1307 and SSD1306 drivers live in [Drivers/Peripherals](Drivers/Peripherals/).
 
 | Lesson | Contents and reuse |
 | --- | --- |
 | [UART button link](Exercises/uart_button_link/README.md) | Module, CubeMX configuration and startup/callback instructions |
 | [SPI link](Exercises/spi_link/README.md) | Six-byte READY exchange and sequence/struct exchange, with CubeMX configuration |
-| [RTC and OLED](Exercises/rtc_oled/README.md) | DS1307 display and I2C scan, with DS1307 and SSD1306 drivers |
+| [RTC and OLED](Exercises/rtc_oled/README.md) | DS1307 display and I2C scan using the shared drivers |
 | [Audio player](Exercises/audio_player/README.md) | Standalone firmware snapshot using TIM4 PWM and a TIM2 tick |
 | [Encoder safe](Exercises/encoder_safe/ARCHIVE.md) | Standalone firmware snapshot, documentation and six host test suites |
 | [Encoder](Exercises/encoder/README.md) | Earlier encoder module and peripheral snapshot |
