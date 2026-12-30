@@ -13,6 +13,7 @@ DS1307 time on the SSD1306. The shared drivers are in
    target_sources(${CMAKE_PROJECT_NAME} PRIVATE
        Exercises/rtc_oled/rtc_oled.c
        Drivers/Peripherals/ds1307/ds1307.c
+       Drivers/Peripherals/i2c_scan/i2c_scan.c
        Drivers/Peripherals/ssd1306/ssd1306.c
        Drivers/Peripherals/ssd1306/ssd1306_fonts.c
    )
@@ -32,5 +33,6 @@ DS1307 time on the SSD1306. The shared drivers are in
 
 The OLED driver uses `hi2c1`, selected in
 [ssd1306_conf.h](../../Drivers/Peripherals/ssd1306/ssd1306_conf.h).
-The scan sends each detected 7-bit address as a raw byte followed by a newline.
+The exercise uses the shared scanner and sends each detected 7-bit address
+as a raw byte followed by a newline.
 The display refreshes once a second.

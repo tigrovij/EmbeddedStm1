@@ -13,7 +13,10 @@ Firmware is written to `build/Debug/stm32_start.elf`.
 
 All previous work is under [Exercises/](Exercises/). Each lesson keeps its
 modules, configuration references, notes and any tests together.
-Reusable DS1307 and SSD1306 drivers live in [Drivers/Peripherals](Drivers/Peripherals/).
+Reusable DS1307 and SSD1306 drivers and the I2C scanner live in
+[Drivers/Peripherals](Drivers/Peripherals/). To reuse the scanner, register
+`i2c_scan.c` and its include directory in CMake, then call `i2c_scan_run()` with
+an initialized I2C handle and a callback to receive the detected addresses.
 
 | Lesson | Contents and reuse |
 | --- | --- |

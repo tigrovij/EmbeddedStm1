@@ -1,22 +1,22 @@
 #include "rtc_oled.h"
 #include "ds1307.h"
+#include "i2c_scan.h"
 #include "ssd1306.h"
 #include "ssd1306_fonts.h"
 #include "ssd1306_tests.h"
 
 #include <stdio.h>
 
+static void report_i2c_address(uint8_t address, void *context)
+{
+    UART_HandleTypeDef *uart = context;
+    const uint8_t response[] = {address, '\n'};
+    HAL_UART_Transmit(uart, response, sizeof(response), 1000);
+}
+
 void rtc_oled_init(I2C_HandleTypeDef *i2c, UART_HandleTypeDef *uart)
 {
-    for (uint8_t address = 1; address < 128; address++)
-    {
-        HAL_StatusTypeDef status = HAL_I2C_IsDeviceReady(i2c, (uint16_t)(address << 1), 3, 5);
-        if (status == HAL_OK)
-        {
-            HAL_UART_Transmit(uart, &address, 1, 1000);
-            HAL_UART_Transmit(uart, (const uint8_t *)"\n", 1, 1000);
-        }
-    }
+    i2c_scan_run(i2c, report_i2c_address, uart);
 
     ssd1306_Init();
     //ssd1306_TestAll();
