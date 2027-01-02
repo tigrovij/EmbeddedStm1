@@ -44,10 +44,12 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+    Exercises/legacy_exercises/Core/Src/adc_dma_lab.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
+    Exercises/legacy_exercises/Core/Inc
 )
 
 # Add project symbols (macros)
